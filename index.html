@@ -72,8 +72,8 @@
       <p id="dialog-description"></p>
       <fieldset class="event-fields" data-fields="karuak" hidden disabled>
         <legend class="sr-only">Karuak availability</legend>
-        <label class="form-field">Preferred time in UTC <input name="time" type="time" required></label>
-        <p class="field-help" id="karuak-local" aria-live="polite"></p>
+        <label class="form-field">Preferred time in UTC <input name="time" type="text" placeholder="18 or 18:30" maxlength="5" autocomplete="off" aria-describedby="karuak-local" required></label>
+        <p class="local-time-preview" id="karuak-local" aria-live="polite"></p>
       </fieldset>
       <fieldset class="event-fields" data-fields="osiris" hidden disabled>
         <legend class="sr-only">Ark of Osiris RSVP</legend>

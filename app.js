@@ -7,7 +7,7 @@ const events = [
     id: 'karuak', name: 'The Karuak Ceremony', type: 'PvE · Alliance bosses', icon: '✦',
     description: 'Suggest the UTC time that works best for your Karuak boss fights.',
     action: 'Suggest a time', label: 'Karuak availability', save: 'Save my time',
-    instructions: 'Enter any time in UTC, down to the minute.',
+    instructions: 'Type a UTC hour from 0 to 23. Add minutes if you like, such as 18:30.',
     summary: response => `${response.time} UTC`,
   },
   {
@@ -111,10 +111,18 @@ function updateResponses() {
   document.querySelector('#response-count').textContent = Object.keys(responses).length;
 }
 
+function parseKaruakTime(input) {
+  const match = /^([01]?\d|2[0-3])(?::([0-5]\d))?$/.exec(input.trim());
+  if (!match) return null;
+  return `${match[1].padStart(2, '0')}:${match[2] ?? '00'}`;
+}
+
 function updateLocalTime() {
-  const time = karuakTime.value;
+  const raw = karuakTime.value;
+  const time = parseKaruakTime(raw);
+  karuakTime.setCustomValidity(raw && !time ? 'Enter an hour from 0 to 23, or a time from 00:00 to 23:59.' : '');
   const today = new Date().toISOString().slice(0, 10);
-  karuakLocal.textContent = isTime(time) ? `In your time zone today: ${localFormat.format(new Date(`${today}T${time}:00Z`))}.` : '';
+  karuakLocal.textContent = time ? `Your local time · ${localFormat.format(new Date(`${today}T${time}:00Z`))}` : 'Your local time will appear here.';
 }
 
 function openEvent(id, button) {
@@ -226,6 +234,11 @@ form.addEventListener('submit', event => {
   event.preventDefault();
   if (!activeEvent) return;
   const data = new FormData(form);
+  if (activeEvent.id === 'karuak') {
+    const time = parseKaruakTime(karuakTime.value);
+    if (!time) return;
+    data.set('time', time);
+  }
   const response = normalize(activeEvent.id, Object.fromEntries(responseFields[activeEvent.id].map(name => [name, data.get(name)])));
   if (response) saveResponse(response);
 });

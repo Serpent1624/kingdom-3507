@@ -124,6 +124,7 @@ dialog p:not(.eyebrow) { color: var(--muted); font-size: 13px; }
 .skill-fields select { padding-inline: 7px; }
 .field-help { margin: 0; }
 .field-help:empty { display: none; }
+dialog .local-time-preview { margin: 0; padding: 9px 12px; border-left: 2px solid #bd9155; background: #272019; color: #e5ccaa; }
 dialog .form-error { color: #f2b59f; }
 .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .toast { position: fixed; z-index: 4; inset: auto 16px 16px auto; max-width: min(420px, calc(100% - 32px)); pointer-events: none; opacity: 0; transform: translateY(8px); transition: transform .2s, opacity .2s; background: #2d2318; border: 1px solid #a27f49; padding: 12px 15px; border-radius: 5px; color: var(--ivory); }
