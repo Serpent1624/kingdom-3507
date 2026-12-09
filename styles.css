@@ -188,7 +188,7 @@ dialog .form-error { color: #f2b59f; }
 @media (prefers-reduced-motion: reduce) {
   html:not(.motion-opt-in) { scroll-behavior: auto; }
   html:not(.motion-opt-in) *, html:not(.motion-opt-in) *::before, html:not(.motion-opt-in) *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-  html:not(.motion-opt-in) :is(.preloader, .scroll-progress) { display: none !important; }
+  html:not(.motion-opt-in) .scroll-progress { display: none !important; }
   html:not(.motion-opt-in) .hero-art { animation: none; }
   html:not(.motion-opt-in) .event-card { transform: none; }
   html:not(.motion-opt-in) .will-reveal { opacity: 1; translate: 0; }
