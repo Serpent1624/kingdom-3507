@@ -6,6 +6,14 @@ const status = document.querySelector('#admin-status');
 const report = document.querySelector('#report');
 const refresh = document.querySelector('#refresh');
 const logout = document.querySelector('#logout');
+const reset = document.querySelector('#reset-responses');
+const resetDialog = document.querySelector('#reset-dialog');
+const resetForm = document.querySelector('#reset-form');
+const cancelReset = document.querySelector('#cancel-reset');
+const confirmReset = resetForm.querySelector('button[type="submit"]');
+const resetError = document.querySelector('#reset-error');
+let currentRound;
+let roundToReset;
 
 function displayRows(id, rows, columns, emptyMessage) {
   const body = document.querySelector(`#${id}-rows`);
@@ -34,7 +42,8 @@ function lock(message) {
   status.textContent = message;
 }
 
-function render({ mode, karuak, ark, mge }) {
+function render({ mode, round, karuak, ark, mge }) {
+  currentRound = round;
   const yes = ark.filter(person => person.attendance === 'yes').length;
   const voteCount = karuak.reduce((sum, item) => sum + item.count, 0);
   document.querySelector('#karuak-total').textContent = `${voteCount} ${voteCount === 1 ? 'vote' : 'votes'}`;
@@ -45,7 +54,7 @@ function render({ mode, karuak, ark, mge }) {
   displayRows('mge', mge.map(({ player, commander, skill1, skill2, skill3, skill4 }) => [[player], [commander], [[skill1, skill2, skill3, skill4].join('/')]]), 3, 'No requests yet.');
   login.hidden = true;
   report.hidden = actions.hidden = false;
-  status.textContent = mode === 'supabase' ? 'Showing responses from all players.' : 'Local preview. Showing responses submitted to this server.';
+  status.textContent = mode === 'supabase' ? `Round ${round} · Responses from all players.` : `Local preview · Round ${round}.`;
 }
 
 async function loadReport() {
@@ -56,6 +65,7 @@ async function loadReport() {
     if (response.status === 404) return lock('Start the Kingdom 3507 server to use the admin panel.');
     if (!response.ok) throw new Error('Couldn’t load responses. Try refreshing.');
     render(await response.json());
+    return true;
   } catch (error) {
     status.textContent = error.message;
   } finally {
@@ -82,6 +92,41 @@ login.addEventListener('submit', async event => {
 });
 
 refresh.addEventListener('click', loadReport);
+reset.addEventListener('click', () => {
+  roundToReset = currentRound;
+  resetError.hidden = true;
+  resetDialog.showModal();
+});
+cancelReset.addEventListener('click', () => resetDialog.close());
+resetDialog.addEventListener('cancel', event => { if (confirmReset.disabled) event.preventDefault(); });
+resetForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  cancelReset.disabled = confirmReset.disabled = true;
+  resetError.hidden = true;
+  try {
+    const response = await fetch('api/admin/reset-responses', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ round: roundToReset }),
+    });
+    if (response.status === 401) {
+      resetDialog.close();
+      return lock('Your session expired. Sign in to manage responses.');
+    }
+    const data = await response.json();
+    if (response.status === 409) {
+      resetDialog.close();
+      if (await loadReport()) status.textContent = `Round ${currentRound} is already active. Review it before starting another.`;
+      return;
+    }
+    if (!response.ok) throw new Error(data.error);
+    resetDialog.close();
+    if (await loadReport()) status.textContent = `Round ${data.round} started. Archived ${data.archived} ${data.archived === 1 ? 'response' : 'responses'}.`;
+  } catch (error) {
+    resetError.textContent = error.message || 'Couldn’t start a new round. Refresh before trying again.';
+    resetError.hidden = false;
+  } finally {
+    cancelReset.disabled = confirmReset.disabled = false;
+  }
+});
 logout.addEventListener('click', async () => {
   try {
     const response = await fetch('api/admin/session', { method: 'DELETE' });

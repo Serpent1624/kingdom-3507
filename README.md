@@ -24,7 +24,7 @@ With Supabase values empty, the server uses a local SQLite database in `.data`. 
 2. Set `SUPABASE_URL=https://zwfunqfjhwvytuftahrk.supabase.co` and set `SUPABASE_SECRET_KEY` in the server environment on a host that can reach Supabase. Use a Supabase secret key, which starts with `sb_secret_`, or the project’s legacy `service_role` key. The server calls the Supabase Data API. Keep the key in server-side secrets.
 3. Start the server and verify an event submission appears in the admin panel. Supabase mode uses a separate database from local preview mode. If deploying publicly, set `PUBLIC_ORIGIN` to the site’s HTTPS origin and configure the host to forward that host header to Node. `HOST=0.0.0.0` can be used when your deployment platform requires it.
 
-The current schema holds one response per browser per event. Add scheduled occurrence IDs and member accounts before using the same admin panel for distinct Ark matches or MGE rounds. Admin sessions last up to eight hours on a single server process and end when it restarts.
+The current schema holds one response per browser per event for the active round. In `/admin`, choose **Reset responses** and confirm **Start new round** when you are ready for the next week. The previous round is archived in the database, and all three event forms start blank. If you set up a different Supabase project, also apply `supabase/migrations/20261209031904_weekly_response_reset.sql`.
 
 ## Deploy on Netlify
 

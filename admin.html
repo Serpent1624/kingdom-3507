@@ -19,6 +19,7 @@
       <div><p class="eyebrow ruled">KINGDOM LEADERSHIP</p><h1>Admin panel</h1></div>
       <div class="admin-actions" id="admin-actions" hidden>
         <button class="button button-outline" type="button" id="refresh">Refresh</button>
+        <button class="button button-danger" type="button" id="reset-responses">Reset responses</button>
         <button class="button button-outline" type="button" id="logout">Sign out</button>
       </div>
     </div>
@@ -43,5 +44,16 @@
       </section>
     </div>
   </main>
+  <dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+    <form id="reset-form">
+      <h2 id="reset-title">Start a new week?</h2>
+      <p id="reset-description">This archives the current Karuak votes, Ark RSVPs, and MGE requests and opens a blank round for everyone.</p>
+      <p class="form-error" id="reset-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button button-outline" type="button" id="cancel-reset" autofocus>Cancel</button>
+        <button class="button button-danger" type="submit">Start new round</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>

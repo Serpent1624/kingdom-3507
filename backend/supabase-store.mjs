@@ -3,12 +3,11 @@ export function supabaseStore(projectUrl, key) {
   if (project.protocol !== 'https:' || project.username || project.password || project.pathname !== '/' || project.search || project.hash) {
     throw new Error('SUPABASE_URL must be an HTTPS project URL.');
   }
-  const endpoint = new URL('/rest/v1/kingdom_responses', project);
   const headers = { apikey: key, 'Content-Type': 'application/json' };
   if (!key.startsWith('sb_secret_')) headers.Authorization = `Bearer ${key}`;
 
-  async function request(query, options = {}) {
-    const url = new URL(endpoint);
+  async function request(path, query, options = {}) {
+    const url = new URL(`/rest/v1/${path}`, project);
     url.search = new URLSearchParams(query).toString();
     const reply = await fetch(url, {
       ...options,
@@ -17,22 +16,26 @@ export function supabaseStore(projectUrl, key) {
       signal: AbortSignal.timeout(8000),
     });
     if (!reply.ok) throw new Error(`Supabase Data API returned HTTP ${reply.status}.`);
-    return options.method ? undefined : reply.json();
+    return reply.json();
   }
 
+  const rpc = (name, args) => request(`rpc/${name}`, {}, { method: 'POST', body: JSON.stringify(args) });
+
   return {
-    read: member => request({ select: 'event,response', member_id: `eq.${member}` }),
-    put: (member, event, response) => request({ on_conflict: 'member_id,event' }, {
-      method: 'POST',
-      headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
-      body: JSON.stringify({ member_id: member, event, response, updated_at: new Date().toISOString() }),
+    async round() {
+      const [state] = await request('kingdom_response_round', { select: 'round', id: 'eq.1' });
+      return state.round;
+    },
+    read: member => request('kingdom_responses', { select: 'event,response', member_id: `eq.${member}` }),
+    change: (round, member, event, response) => rpc('kingdom_change_response', {
+      expected_round: round, player_id: member, event_id: event, response_value: response,
     }),
-    remove: (member, event) => request({ member_id: `eq.${member}`, event: `eq.${event}` }, { method: 'DELETE' }),
+    reset: round => rpc('kingdom_reset_responses', { expected_round: round }),
     async all() {
       const rows = [];
       const pageSize = 100;
       for (let offset = 0; ; offset += pageSize) {
-        const page = await request({ select: 'event,response,updated_at', order: 'member_id.asc,event.asc', limit: String(pageSize), offset: String(offset) });
+        const page = await request('kingdom_responses', { select: 'event,response,updated_at', order: 'member_id.asc,event.asc', limit: String(pageSize), offset: String(offset) });
         rows.push(...page);
         if (page.length < pageSize) return rows;
       }
