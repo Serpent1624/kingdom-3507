@@ -1,7 +1,7 @@
 import { serveApi } from '../../backend/netlify-api.mjs';
 
 export const config = {
-  path: ['/api/responses', '/api/responses/*', '/api/admin/responses', '/api/admin/session'],
+  path: ['/api/responses', '/api/responses/*', '/api/admin/responses', '/api/admin/reset-responses', '/api/admin/session'],
 };
 
 export default function handler(request, context) {
