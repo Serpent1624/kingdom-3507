@@ -255,7 +255,7 @@ function startPreloader(animate) {
   const started = performance.now();
   const fillDuration = 1450;
   let completed = 0;
-  let lastProgress = 0;
+  let lastPercent = 0;
   preloader.hidden = false;
 
   const images = artwork.map(name => new Promise(resolve => {
@@ -268,21 +268,20 @@ function startPreloader(animate) {
   }));
 
   function showProgress(now) {
-    const step = animate ? 1 : 25;
     const paced = Math.max(0, now - started) / fillDuration * 100;
-    const progress = Math.min(completed / artwork.length * 100, Math.floor(paced / step) * step);
-    if (progress !== lastProgress) {
-      const label = `${progress}%`;
-      preloader.style.setProperty('--load-progress', label);
-      percent.textContent = label;
-      lastProgress = progress;
+    const progress = Math.min(completed / artwork.length * 100, paced);
+    preloader.style.setProperty('--load-progress', `${progress}%`);
+    const displayed = Math.floor(progress);
+    if (displayed !== lastPercent) {
+      percent.textContent = `${displayed}%`;
+      lastPercent = displayed;
     }
   }
 
   let progressFrame;
   function animateProgress(now) {
     showProgress(now);
-    if (lastProgress < 100) progressFrame = requestAnimationFrame(animateProgress);
+    if (lastPercent < 100) progressFrame = requestAnimationFrame(animateProgress);
   }
   progressFrame = requestAnimationFrame(animateProgress);
 

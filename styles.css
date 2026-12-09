@@ -188,9 +188,9 @@ dialog .form-error { color: #f2b59f; }
 @media (prefers-reduced-motion: reduce) {
   html:not(.motion-opt-in) { scroll-behavior: auto; }
   html:not(.motion-opt-in) *, html:not(.motion-opt-in) *::before, html:not(.motion-opt-in) *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-  html:not(.motion-opt-in) .scroll-progress { animation-timing-function: steps(20, end); animation-duration: auto !important; }
+  html:not(.motion-opt-in) .scroll-progress { animation-duration: auto !important; }
   html:not(.motion-opt-in) .hero-art { animation: none; }
   html:not(.motion-opt-in) .event-card { transform: none; }
-  html:not(.motion-opt-in) .will-reveal { translate: 0; transition-property: opacity; transition-duration: .28s !important; }
+  html:not(.motion-opt-in) .will-reveal { translate: 0; transition-property: opacity; transition-duration: .72s !important; }
   html:not(.motion-opt-in) .will-reveal:focus-within { transition-duration: .01ms !important; }
 }
