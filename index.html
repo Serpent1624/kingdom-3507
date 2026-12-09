@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Submit Karuak availability, Ark of Osiris RSVPs, and MGE commander requests for Kingdom 3507.">
+  <title>Kingdom 3507 | Event Council</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="response-schema.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#events">Skip to events</a>
+  <div class="preloader" id="preloader" aria-hidden="true" hidden>
+    <span class="crest crest-large" aria-hidden="true"><b>3507</b></span>
+    <span class="eyebrow">Kingdom 3507</span>
+    <span class="loading-track"><span></span></span>
+  </div>
+  <header class="site-header" id="top">
+    <div class="frame header-inner">
+      <a class="brand" href="#top" aria-label="Kingdom 3507 home">
+        <span class="crest" aria-hidden="true"><b>3507</b></span>
+        <span><strong>KINGDOM 3507</strong><small>RISE OF KINGDOMS</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#events">Events</a>
+        <a href="#responses">My responses <span id="response-count" class="nav-count">0</span></a>
+      </nav>
+      <div class="header-clock" aria-label="Current UTC time"><span class="clock-icon" aria-hidden="true"></span><time id="utc-clock">--:--</time> UTC</div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="frame hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow ruled">KINGDOM 3507 · EVENT COUNCIL</p>
+          <h1 id="hero-title">Ready to<br><em>rally?</em></h1>
+          <p class="hero-description">Suggest a Karuak time, RSVP for Sunday’s Ark, or request an MGE commander.</p>
+          <a class="button button-gold" href="#events">View events <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="events frame" id="events" aria-labelledby="events-title">
+      <div class="section-heading reveal">
+        <div><p class="eyebrow ruled">KINGDOM CALENDAR</p><h2 id="events-title">Events</h2></div>
+        <p class="time-note"><span class="clock-icon" aria-hidden="true"></span> All times shown in UTC</p>
+      </div>
+      <div class="event-grid" id="event-grid"></div>
+    </section>
+    <section class="frame ballot-wrap" id="responses" aria-labelledby="response-title">
+      <div class="ballot reveal">
+        <div><h2 id="response-title">My responses</h2><p id="response-status">Loading your responses…</p></div>
+        <ul id="response-list" class="ballot-list"></ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="frame footer-inner"><span>Kingdom 3507 community project</span><a href="admin.html">Admin panel</a><a href="#top">Back to top ↑</a></div></footer>
+
+  <dialog id="event-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+    <form id="event-form">
+      <button class="dialog-close" type="button" id="close-dialog" aria-label="Close event form">×</button>
+      <p class="eyebrow ruled" id="dialog-label"></p>
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-description"></p>
+      <fieldset class="event-fields" data-fields="karuak" hidden disabled>
+        <legend class="sr-only">Karuak availability</legend>
+        <label class="form-field">Preferred time in UTC <input name="time" type="time" required></label>
+        <p class="field-help" id="karuak-local" aria-live="polite"></p>
+      </fieldset>
+      <fieldset class="event-fields" data-fields="osiris" hidden disabled>
+        <legend class="sr-only">Ark of Osiris RSVP</legend>
+        <label class="form-field">In-game name <input name="player" required maxlength="60" pattern=".*\S.*" placeholder="Your governor name"></label>
+        <fieldset class="attendance-options">
+          <legend>Will you play?</legend>
+          <label class="choice"><input type="radio" name="attendance" value="yes" required> Yes, I’ll play</label>
+          <label class="choice"><input type="radio" name="attendance" value="no"> No, I can’t play</label>
+        </fieldset>
+      </fieldset>
+      <fieldset class="event-fields" data-fields="governor" hidden disabled>
+        <legend class="sr-only">MGE commander request</legend>
+        <label class="form-field">In-game name <input name="player" required maxlength="60" pattern=".*\S.*" placeholder="Your governor name"></label>
+        <label class="form-field">Commander you want <input name="commander" required maxlength="80" pattern=".*\S.*" placeholder="Commander name"></label>
+        <fieldset class="attendance-options">
+          <legend>Current skills on that commander</legend>
+          <p class="field-help" id="skill-help">Use 0 for a locked skill or if you haven’t unlocked the commander.</p>
+          <div class="skill-fields" id="skill-fields" aria-describedby="skill-help"></div>
+        </fieldset>
+      </fieldset>
+      <p class="form-error" id="response-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="button button-outline" id="clear-response" hidden>Clear response</button>
+        <button type="submit" class="button button-gold"><span id="save-label">Save response</span><span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+  </dialog>
+  <div role="status" aria-live="polite" class="toast" id="toast"></div>
+  <noscript><p class="frame">Turn on JavaScript to use the event forms.</p></noscript>
+</body>
+</html>

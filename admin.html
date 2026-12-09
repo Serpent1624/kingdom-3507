@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin | Kingdom 3507</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+  <script defer src="admin.js"></script>
+</head>
+<body>
+  <header class="site-header"><div class="frame admin-header">
+    <a class="brand" href="index.html" aria-label="Kingdom 3507 home"><span class="crest" aria-hidden="true"><b>3507</b></span><span><strong>KINGDOM 3507</strong><small>RISE OF KINGDOMS</small></span></a>
+    <a class="button button-outline" href="index.html">Back to events</a>
+  </div></header>
+  <main class="frame admin-main">
+    <div class="admin-title">
+      <div><p class="eyebrow ruled">KINGDOM LEADERSHIP</p><h1>Admin panel</h1></div>
+      <div class="admin-actions" id="admin-actions" hidden>
+        <button class="button button-outline" type="button" id="refresh">Refresh</button>
+        <button class="button button-outline" type="button" id="logout">Sign out</button>
+      </div>
+    </div>
+    <p id="admin-status" class="admin-status" role="status" aria-live="polite">Checking admin session…</p>
+    <form class="admin-panel admin-login" id="login" hidden>
+      <h2>Leadership sign-in</h2>
+      <label class="form-field">Admin password <input type="password" name="password" required maxlength="256" autocomplete="current-password"></label>
+      <button class="button button-gold" type="submit">Sign in <span aria-hidden="true">→</span></button>
+    </form>
+    <div class="admin-grid" id="report" hidden>
+      <section class="admin-panel" aria-labelledby="karuak-title">
+        <p class="eyebrow" id="karuak-total"></p><h2 id="karuak-title">Karuak votes</h2>
+        <div class="table-wrap"><table><thead><tr><th scope="col">UTC time</th><th scope="col">Votes</th></tr></thead><tbody id="karuak-rows"></tbody></table></div>
+      </section>
+      <section class="admin-panel" aria-labelledby="ark-title">
+        <p class="eyebrow" id="ark-total"></p><h2 id="ark-title">Ark RSVPs</h2><p class="admin-meta">Sunday at 20:00 UTC</p>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Player</th><th scope="col">Attendance</th></tr></thead><tbody id="ark-rows"></tbody></table></div>
+      </section>
+      <section class="admin-panel" aria-labelledby="mge-title">
+        <p class="eyebrow" id="mge-total"></p><h2 id="mge-title">MGE requests</h2>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Player</th><th scope="col">Commander</th><th scope="col">Skills</th></tr></thead><tbody id="mge-rows"></tbody></table></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
