@@ -317,22 +317,39 @@ if ('IntersectionObserver' in window) {
   }
 }
 
-if (animateMotion) {
-  document.documentElement.classList.add('motion-enabled');
-  if (window.matchMedia('(pointer: fine)').matches) {
-    for (const card of grid.querySelectorAll('.event-card')) {
-      card.addEventListener('pointermove', event => {
-        if (motion.matches && !motionPreview) return;
-        const rect = card.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width - 0.5;
-        const y = (event.clientY - rect.top) / rect.height - 0.5;
-        card.style.setProperty('--rx', `${-y * 7}deg`);
-        card.style.setProperty('--ry', `${x * 8}deg`);
+if (animateMotion) document.documentElement.classList.add('motion-enabled');
+
+if (window.matchMedia('(any-hover: hover) and (any-pointer: fine)').matches) {
+  const offset = (coordinate, start, size) => Math.max(-1, Math.min(1, (coordinate - start) / size * 2 - 1));
+
+  for (const card of grid.querySelectorAll('.event-card')) {
+    let frame = 0;
+    let pointer;
+
+    card.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch') return;
+      pointer = event;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const bounds = grid.getBoundingClientRect();
+        const x = offset(pointer.clientX, bounds.left + card.offsetLeft, card.offsetWidth);
+        const y = offset(pointer.clientY, bounds.top + card.offsetTop, card.offsetHeight);
+        const reduce = motion.matches && !motionPreview;
+        const distance = reduce ? 5 : 9;
+        card.style.setProperty('--cursor-x', `${x * distance}px`);
+        card.style.setProperty('--cursor-y', `${y * distance}px`);
+        card.style.setProperty('--rx', `${reduce ? 0 : -y * 3.5}deg`);
+        card.style.setProperty('--ry', `${reduce ? 0 : x * 4}deg`);
       });
-      card.addEventListener('pointerleave', () => {
-        card.style.removeProperty('--rx');
-        card.style.removeProperty('--ry');
-      });
+    });
+
+    function resetTracking() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      for (const property of ['--cursor-x', '--cursor-y', '--rx', '--ry']) card.style.removeProperty(property);
     }
+    card.addEventListener('pointerleave', resetTracking);
+    card.addEventListener('pointercancel', resetTracking);
   }
 }
