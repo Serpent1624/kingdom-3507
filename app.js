@@ -70,6 +70,7 @@ const utcFormat = new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', hour: '2-d
 const localFormat = new Intl.DateTimeFormat(undefined, { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
 let responses = {};
 let backendMode = null;
+let responseRound;
 let saving = false;
 let activeEvent = null;
 let opener = null;
@@ -158,6 +159,7 @@ async function loadResponses() {
         const state = await result.json();
         responses = state.responses;
         backendMode = state.mode;
+        responseRound = state.round;
         responseStatus.textContent = state.mode === 'supabase' ? 'Your responses are saved for kingdom leadership.' : 'Responses are saved to this preview server.';
         updateResponses();
         return;
@@ -183,10 +185,17 @@ async function saveResponse(response) {
     await responsesReady;
     if (!backendMode) throw new Error('The response server is unavailable. Refresh to retry.');
     if (backendMode !== 'browser') {
+      const headers = { 'X-Kingdom-Round': String(responseRound) };
       const result = await fetch(`api/responses/${event.id}`, response ? {
-        method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(response),
-      } : { method: 'DELETE' });
+        method: 'PUT', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify(response),
+      } : { method: 'DELETE', headers });
       const body = await result.json();
+      if (result.status === 409) {
+        dialog.close();
+        await loadResponses();
+        announce(body.error);
+        return;
+      }
       if (!result.ok) throw new Error(body.error);
     }
     if (response) responses[event.id] = response;

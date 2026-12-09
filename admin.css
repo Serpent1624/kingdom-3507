@@ -3,6 +3,8 @@
 .admin-title { display: flex; justify-content: space-between; align-items: end; gap: 14px; flex-wrap: wrap; }
 .admin-title h1 { font-size: clamp(44px, 7vw, 83px); line-height: 1; }
 .admin-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.button-danger { color: #ffd4c7; background: #3a211b; border-color: #a0634e; }
+.button-danger:not(:disabled):hover { background: #5a3126; border-color: #e2957a; }
 .admin-status { color: var(--muted); margin: 16px 0 22px; }
 .admin-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .admin-panel { padding: 20px; background: linear-gradient(135deg, #241d15, #191715 62%); border: 1px solid var(--line); border-radius: 8px; }
