@@ -30,8 +30,9 @@ const files = new Map([
   ['/', 'index.html'], ['/index.html', 'index.html'], ['/admin', 'admin.html'], ['/admin.html', 'admin.html'],
   ...['styles.css', 'admin.css', 'app.js', 'admin.js', 'response-schema.js'].map(file => [`/${file}`, file]),
   ...['fortress', 'karuak', 'osiris', 'governor'].map(name => [`/assets/${name}.webp`, `assets/${name}.webp`]),
+  ['/assets/kingdom-3507.png', 'assets/kingdom-3507.png'],
 ]);
-const types = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', webp: 'image/webp' };
+const types = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', webp: 'image/webp', png: 'image/png' };
 const server = createServer(async (request, response) => {
   response.setHeader('X-Content-Type-Options', 'nosniff');
   response.setHeader('Referrer-Policy', 'same-origin');
