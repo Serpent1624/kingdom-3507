@@ -69,8 +69,11 @@ h1 em { color: #f0c377; font-weight: 400; }
 h2 { font-size: clamp(38px, 5vw, 60px); line-height: 1; letter-spacing: -.055em; }
 .time-note { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; margin: 0 0 4px; }
 .event-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 23px; }
-.event-card { --card-accent: #e9bd78; display: flex; flex-direction: column; position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #191714; transition: transform .28s ease, border-color .2s ease, box-shadow .25s ease; transform: perspective(950px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.event-card { --card-accent: #e9bd78; display: flex; flex-direction: column; position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #191714; transition: transform .28s ease, border-color .2s ease, box-shadow .25s ease; transform: translateY(var(--card-lift, 0px)) perspective(950px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 .event-card:hover, .event-card:focus-within { border-color: #b58a51; box-shadow: 0 14px 44px #0005; }
+@media (any-hover: hover) and (any-pointer: fine) {
+  .event-card:hover { --card-lift: var(--hover-lift, -6px); }
+}
 .event-card[data-event='karuak'] { --card-accent: #b6d8a6; }
 .event-card[data-event='governor'] { --card-accent: #edb7a5; }
 .card-art { position: relative; min-height: 158px; aspect-ratio: 2.02; background-position: center; background-size: cover; }
@@ -190,7 +193,8 @@ dialog .form-error { color: #f2b59f; }
   html:not(.motion-opt-in) *, html:not(.motion-opt-in) *::before, html:not(.motion-opt-in) *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   html:not(.motion-opt-in) .scroll-progress { animation-duration: auto !important; }
   html:not(.motion-opt-in) .hero-art { animation: none; }
-  html:not(.motion-opt-in) .event-card { transform: none; }
+  html:not(.motion-opt-in) .event-card { --hover-lift: -4px; transform: translateY(var(--card-lift, 0px)); }
   html:not(.motion-opt-in) .will-reveal { translate: 0; transition-property: opacity; transition-duration: .72s !important; }
+  html:not(.motion-opt-in) .event-card.will-reveal { transition-property: opacity, transform, border-color, box-shadow; transition-duration: .72s, .22s, .2s, .25s !important; transition-delay: var(--delay, 0ms), 0ms, 0ms, 0ms; }
   html:not(.motion-opt-in) .will-reveal:focus-within { transition-duration: .01ms !important; }
 }
