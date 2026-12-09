@@ -112,6 +112,18 @@ export async function createApi({ store, mode, password, sessionSecret }) {
     return send(response, 200, { ok: true });
   }
 
+  const roundChanged = { error: 'A new response round started. Check the current round and try again.' };
+  const validRound = value => Number.isInteger(value) && value > 0 && value < 2147483647;
+
+  async function currentSnapshot(read) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const round = await store.round();
+      const rows = await read();
+      if (round === await store.round()) return { round, rows };
+    }
+    throw new Error('Response round changed while reading.');
+  }
+
   async function handleApi(request, response, path) {
     const { method, headers } = request;
     if (headers['sec-fetch-site'] === 'cross-site' || (method !== 'GET' && headers.origin && headers.origin !== request.origin.origin)) {
@@ -125,7 +137,15 @@ export async function createApi({ store, mode, password, sessionSecret }) {
     }
     if (path === '/api/admin/responses' && method === 'GET') {
       if (!validSession(getCookie(request, adminCookie))) return send(response, 401, { error: 'Sign in to view responses.' });
-      return send(response, 200, { mode, ...attendanceReport(await store.all()) });
+      const { round, rows } = await currentSnapshot(() => store.all());
+      return send(response, 200, { mode, round, ...attendanceReport(rows) });
+    }
+    if (path === '/api/admin/reset-responses' && method === 'POST') {
+      if (!validSession(getCookie(request, adminCookie))) return send(response, 401, { error: 'Sign in to reset responses.' });
+      const input = await readJson(request);
+      if (!validRound(input?.round)) return send(response, 400, { error: 'Choose a response round to reset.' });
+      const result = await store.reset(input.round);
+      return result ? send(response, 200, result) : send(response, 409, roundChanged);
     }
     const event = path.match(/^\/api\/responses\/(karuak|osiris|governor)$/)?.[1];
     if (!(path === '/api/responses' && method === 'GET') && !(event && ['PUT', 'DELETE'].includes(method))) {
@@ -138,18 +158,16 @@ export async function createApi({ store, mode, password, sessionSecret }) {
       setCookie(request, response, memberCookie, member, 365 * 24 * 60 * 60);
     }
     if (method === 'GET') {
-      const rows = await store.read(member);
+      const { round, rows } = await currentSnapshot(() => store.read(member));
       const responses = Object.fromEntries(rows.map(row => [row.event, schema.normalize(row.event, row.response)]).filter(([, value]) => value));
-      return send(response, 200, { mode, responses });
+      return send(response, 200, { mode, round, responses });
     }
-    if (method === 'DELETE') {
-      await store.remove(member, event);
-      return send(response, 200, { ok: true });
-    }
-    const value = schema.normalize(event, await readJson(request));
-    if (!value) return send(response, 400, { error: 'Check the required fields and try again.' });
-    await store.put(member, event, value);
-    return send(response, 200, { response: value });
+    const round = Number(headers['x-kingdom-round']);
+    if (!validRound(round)) return send(response, 409, roundChanged);
+    const value = method === 'PUT' ? schema.normalize(event, await readJson(request)) : null;
+    if (method === 'PUT' && !value) return send(response, 400, { error: 'Check the required fields and try again.' });
+    if (!await store.change(round, member, event, value)) return send(response, 409, roundChanged);
+    return send(response, 200, { ok: true });
   }
 
   return handleApi;
