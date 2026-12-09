@@ -28,6 +28,7 @@ const events = [
   },
 ];
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const motionPreview = new URLSearchParams(location.search).get('motion') === 'on';
 const responseStorage = {
   key: 'kingdom-3507:responses:v2',
   read() {
@@ -277,7 +278,9 @@ function startPreloader() {
   });
 }
 
-if (!motion.matches) {
+if (motionPreview || !motion.matches) {
+  document.documentElement.classList.add('motion-enabled');
+  if (motionPreview) document.documentElement.classList.add('motion-opt-in');
   startPreloader();
   if ('IntersectionObserver' in window) {
     const reveal = new IntersectionObserver(entries => {
@@ -296,7 +299,7 @@ if (!motion.matches) {
   if (window.matchMedia('(pointer: fine)').matches) {
     for (const card of grid.querySelectorAll('.event-card')) {
       card.addEventListener('pointermove', event => {
-        if (motion.matches) return;
+        if (motion.matches && !motionPreview) return;
         const rect = card.getBoundingClientRect();
         const x = (event.clientX - rect.left) / rect.width - 0.5;
         const y = (event.clientY - rect.top) / rect.height - 0.5;

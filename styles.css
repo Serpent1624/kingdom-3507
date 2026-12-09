@@ -150,13 +150,11 @@ dialog .form-error { color: #f2b59f; }
 .will-reveal:focus-within { transition-delay: 0ms; }
 .scroll-progress { display: none; }
 
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    .scroll-progress { display: block; position: fixed; z-index: 6; inset: 0 0 auto; height: 2px; pointer-events: none; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, #a9612c, #ffd590); box-shadow: 0 0 10px #efab5d80; animation: page-progress linear both; animation-timeline: scroll(root block); }
-    .hero-art { animation: hero-parallax linear both; animation-timeline: scroll(root block); animation-range: 0px 680px; }
-    @keyframes page-progress { to { transform: scaleX(1); } }
-    @keyframes hero-parallax { from { transform: translateY(0); } to { transform: translateY(88px); } }
-  }
+@supports (animation-timeline: scroll()) {
+  .motion-enabled .scroll-progress { display: block; position: fixed; z-index: 6; inset: 0 0 auto; height: 2px; pointer-events: none; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, #a9612c, #ffd590); box-shadow: 0 0 10px #efab5d80; animation: page-progress linear both; animation-timeline: scroll(root block); }
+  .motion-enabled .hero-art { animation: hero-parallax linear both; animation-timeline: scroll(root block); animation-range: 0px 680px; }
+  @keyframes page-progress { to { transform: scaleX(1); } }
+  @keyframes hero-parallax { from { transform: translateY(0); } to { transform: translateY(88px); } }
 }
 
 @media (max-width: 1000px) {
@@ -188,9 +186,10 @@ dialog .form-error { color: #f2b59f; }
   h1 { font-size: clamp(53px, 14.5vw, 65px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-  .preloader { display: none !important; }
-  .event-card { transform: none; }
-  .will-reveal { opacity: 1; translate: 0; }
+  html:not(.motion-opt-in) { scroll-behavior: auto; }
+  html:not(.motion-opt-in) *, html:not(.motion-opt-in) *::before, html:not(.motion-opt-in) *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  html:not(.motion-opt-in) :is(.preloader, .scroll-progress) { display: none !important; }
+  html:not(.motion-opt-in) .hero-art { animation: none; }
+  html:not(.motion-opt-in) .event-card { transform: none; }
+  html:not(.motion-opt-in) .will-reveal { opacity: 1; translate: 0; }
 }
