@@ -247,20 +247,38 @@ updateClock();
 setInterval(updateClock, 1000);
 updateResponses();
 
-if (!motion.matches) {
+function startPreloader() {
   const preloader = document.querySelector('#preloader');
-  const heroImage = new Image();
+  const percent = document.querySelector('#loading-percent');
+  const artwork = ['fortress', 'karuak', 'osiris', 'governor'];
+  let completed = 0;
+  let finished = false;
   preloader.hidden = false;
-  const ready = new Promise(resolve => {
-    heroImage.onload = heroImage.onerror = resolve;
-    heroImage.src = 'assets/fortress.webp';
-  });
-  const delay = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
-  Promise.race([Promise.all([ready, delay(560)]), delay(1200)]).then(() => {
-    preloader.classList.add('is-done');
-    setTimeout(() => { preloader.hidden = true; }, 350);
-  });
 
+  const images = artwork.map(name => new Promise(resolve => {
+    const image = new Image();
+    image.onload = image.onerror = () => {
+      completed++;
+      if (!finished) {
+        const progress = Math.round(completed / artwork.length * 100);
+        preloader.style.setProperty('--load-progress', `${progress}%`);
+        percent.textContent = `${progress}%`;
+      }
+      resolve();
+    };
+    image.src = `assets/${name}.webp`;
+  }));
+  const delay = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+  Promise.race([Promise.all([Promise.all(images), delay(1050)]), delay(2400)]).then(() => {
+    finished = true;
+    preloader.classList.add('is-done');
+    document.documentElement.classList.add('intro-ready');
+    setTimeout(() => { preloader.hidden = true; }, 420);
+  });
+}
+
+if (!motion.matches) {
+  startPreloader();
   if ('IntersectionObserver' in window) {
     const reveal = new IntersectionObserver(entries => {
       for (const entry of entries) {
@@ -268,7 +286,7 @@ if (!motion.matches) {
         entry.target.classList.add('is-visible');
         reveal.unobserve(entry.target);
       }
-    }, { threshold: 0.08 });
+    }, { threshold: 0.14 });
     for (const item of document.querySelectorAll('.reveal')) {
       item.classList.add('will-reveal');
       reveal.observe(item);
