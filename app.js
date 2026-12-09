@@ -252,26 +252,44 @@ function startPreloader() {
   const preloader = document.querySelector('#preloader');
   const percent = document.querySelector('#loading-percent');
   const artwork = ['fortress', 'karuak', 'osiris', 'governor'];
+  const started = performance.now();
+  const fillDuration = 1450;
   let completed = 0;
-  let finished = false;
+  let lastProgress = 0;
   preloader.hidden = false;
 
   const images = artwork.map(name => new Promise(resolve => {
     const image = new Image();
     image.onload = image.onerror = () => {
       completed++;
-      if (!finished) {
-        const progress = Math.round(completed / artwork.length * 100);
-        preloader.style.setProperty('--load-progress', `${progress}%`);
-        percent.textContent = `${progress}%`;
-      }
       resolve();
     };
     image.src = `assets/${name}.webp`;
   }));
+
+  function showProgress(now) {
+    const settled = Math.floor(completed / artwork.length * 100);
+    const paced = Math.floor(Math.max(0, now - started) / fillDuration * 100);
+    const progress = Math.min(settled, paced);
+    if (progress !== lastProgress) {
+      const label = `${progress}%`;
+      preloader.style.setProperty('--load-progress', label);
+      percent.textContent = label;
+      lastProgress = progress;
+    }
+  }
+
+  let progressFrame;
+  function animateProgress(now) {
+    showProgress(now);
+    if (lastProgress < 100) progressFrame = requestAnimationFrame(animateProgress);
+  }
+  progressFrame = requestAnimationFrame(animateProgress);
+
   const delay = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
-  Promise.race([Promise.all([Promise.all(images), delay(1050)]), delay(2400)]).then(() => {
-    finished = true;
+  Promise.race([Promise.all([Promise.all(images), delay(1650)]), delay(2400)]).then(() => {
+    cancelAnimationFrame(progressFrame);
+    showProgress(performance.now());
     preloader.classList.add('is-done');
     document.documentElement.classList.add('intro-ready');
     setTimeout(() => { preloader.hidden = true; }, 420);
