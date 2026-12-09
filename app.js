@@ -304,22 +304,22 @@ const animateMotion = motionPreview || !motion.matches;
 if (motionPreview) document.documentElement.classList.add('motion-opt-in');
 startPreloader(animateMotion);
 
+if ('IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-visible');
+      reveal.unobserve(entry.target);
+    }
+  }, { threshold: 0.14 });
+  for (const item of document.querySelectorAll('.reveal')) {
+    item.classList.add('will-reveal');
+    reveal.observe(item);
+  }
+}
+
 if (animateMotion) {
   document.documentElement.classList.add('motion-enabled');
-  if ('IntersectionObserver' in window) {
-    const reveal = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add('is-visible');
-        reveal.unobserve(entry.target);
-      }
-    }, { threshold: 0.14 });
-    for (const item of document.querySelectorAll('.reveal')) {
-      item.classList.add('will-reveal');
-      reveal.observe(item);
-    }
-  }
-
   if (window.matchMedia('(pointer: fine)').matches) {
     for (const card of grid.querySelectorAll('.event-card')) {
       card.addEventListener('pointermove', event => {

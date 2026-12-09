@@ -151,7 +151,7 @@ dialog .form-error { color: #f2b59f; }
 .scroll-progress { display: none; }
 
 @supports (animation-timeline: scroll()) {
-  .motion-enabled .scroll-progress { display: block; position: fixed; z-index: 6; inset: 0 0 auto; height: 2px; pointer-events: none; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, #a9612c, #ffd590); box-shadow: 0 0 10px #efab5d80; animation: page-progress linear both; animation-timeline: scroll(root block); }
+  .scroll-progress { display: block; position: fixed; z-index: 6; inset: 0 0 auto; height: 2px; pointer-events: none; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, #a9612c, #ffd590); box-shadow: 0 0 10px #efab5d80; animation: page-progress linear both; animation-timeline: scroll(root block); }
   .motion-enabled .hero-art { animation: hero-parallax linear both; animation-timeline: scroll(root block); animation-range: 0px 680px; }
   @keyframes page-progress { to { transform: scaleX(1); } }
   @keyframes hero-parallax { from { transform: translateY(0); } to { transform: translateY(88px); } }
@@ -188,8 +188,9 @@ dialog .form-error { color: #f2b59f; }
 @media (prefers-reduced-motion: reduce) {
   html:not(.motion-opt-in) { scroll-behavior: auto; }
   html:not(.motion-opt-in) *, html:not(.motion-opt-in) *::before, html:not(.motion-opt-in) *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-  html:not(.motion-opt-in) .scroll-progress { display: none !important; }
+  html:not(.motion-opt-in) .scroll-progress { animation-timing-function: steps(20, end); animation-duration: auto !important; }
   html:not(.motion-opt-in) .hero-art { animation: none; }
   html:not(.motion-opt-in) .event-card { transform: none; }
-  html:not(.motion-opt-in) .will-reveal { opacity: 1; translate: 0; }
+  html:not(.motion-opt-in) .will-reveal { translate: 0; transition-property: opacity; transition-duration: .28s !important; }
+  html:not(.motion-opt-in) .will-reveal:focus-within { transition-duration: .01ms !important; }
 }
