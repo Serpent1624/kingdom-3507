@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111111">
+  <meta name="theme-color" content="#0d1014">
   <meta name="description" content="View Kingdom 3507 KvK stats and submit Karuak availability, Ark of Osiris RSVPs, and MGE commander requests.">
   <title>Kingdom 3507 | Event Council</title>
   <link rel="icon" type="image/png" sizes="64x64" href="assets/kingdom-3507.png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="kvk.css">
+  <link rel="stylesheet" href="council.css">
   <script defer src="response-schema.js"></script>
   <script defer src="app.js"></script>
   <script defer src="kvk-data.js"></script>
@@ -45,10 +46,48 @@
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="frame hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow ruled">KINGDOM 3507 · EVENT COUNCIL</p>
-          <h1 id="hero-title">Ready to<br><em>rally?</em></h1>
-          <p class="hero-description">Suggest a Karuak time, RSVP for Sunday’s Ark, or request an MGE commander.</p>
-          <a class="button button-gold" href="#events">View events <span aria-hidden="true">↓</span></a>
+          <p class="eyebrow hero-kicker">Kingdom 3507 · Event Council</p>
+          <h1 id="hero-title">Ready to <em>rally?</em></h1>
+          <p class="hero-description">Plan your next battle and see how the Kingdom of Seris performed in KvK.</p>
+          <div class="hero-actions">
+            <a class="button button-gold" href="#events">View events</a>
+            <a class="button button-outline" href="#kvk-stats">Explore KvK stats</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="frame council-brief reveal" id="kvk-stats" aria-labelledby="council-brief-title">
+      <div class="brief-window">
+        <span><span class="brief-mark" aria-hidden="true"></span> KvK stats</span>
+        <span class="brief-date">Oct 19, 2026 snapshot</span>
+      </div>
+      <div class="brief-interior">
+        <div class="brief-header">
+          <div>
+            <p class="eyebrow">C13295 · King of All Britain</p>
+            <h2 id="council-brief-title">Kingdom briefing</h2>
+          </div>
+          <form id="brief-lookup" class="brief-lookup">
+            <label for="brief-id">Governor ID</label>
+            <div class="brief-input-row">
+              <input id="brief-id" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter your governor ID" aria-describedby="brief-feedback">
+              <button class="button button-gold" type="submit">Find stats</button>
+            </div>
+            <p id="brief-feedback" role="status" hidden></p>
+          </form>
+        </div>
+        <div class="brief-body">
+          <div class="brief-chart">
+            <h3 id="brief-chart-title">Top governors by DKP</h3>
+            <p id="brief-chart-note">Kingdom 3507 · Ranked highest to lowest</p>
+            <ul class="brief-bars" id="brief-bars" aria-labelledby="brief-chart-title"></ul>
+          </div>
+          <dl class="brief-metrics" id="brief-metrics"></dl>
+        </div>
+        <dl class="brief-detail" id="brief-detail" aria-label="Governor statistics" hidden></dl>
+        <div class="brief-links">
+          <a href="#kvk-rankings">View full kingdom rankings</a>
+          <button id="brief-reset" class="brief-reset" type="button" hidden>Back to kingdom overview</button>
         </div>
       </div>
     </section>
@@ -65,17 +104,17 @@
         <ul id="response-list" class="ballot-list"></ul>
       </div>
     </section>
-    <section class="kvk frame" id="kvk-stats" aria-labelledby="kvk-title">
-      <div class="kvk-heading">
+    <section class="kvk frame" id="kvk-rankings" aria-labelledby="kvk-title">
+      <div class="kvk-heading reveal">
         <div class="kvk-heading-copy">
           <p class="eyebrow ruled">C13295 · King of All Britain</p>
-          <h2 id="kvk-title">KvK Stats</h2>
+          <h2 id="kvk-title">Kingdom rankings</h2>
           <p class="kvk-caption">Kingdom 3507 · Aug 28–Oct 19, 2026</p>
         </div>
         <a class="kvk-source" href="https://app.rokstats.online/kvk/dashboard/13295">View source on RoKStats</a>
       </div>
-      <dl class="kvk-metrics" aria-label="Kingdom 3507 totals"></dl>
-      <div class="kvk-charts" id="kvk-charts" hidden>
+      <dl class="kvk-metrics reveal" aria-label="Kingdom 3507 totals"></dl>
+      <div class="kvk-charts reveal" id="kvk-charts" hidden>
         <section class="kvk-chart" aria-labelledby="kvk-kills-title">
           <h3 id="kvk-kills-title"><span class="kvk-icon" aria-hidden="true">⚔️</span> Kills by tier</h3>
           <p class="kvk-chart-note">Share of Kingdom 3507’s T4 and T5 kills</p>
