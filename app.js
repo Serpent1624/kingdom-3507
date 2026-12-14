@@ -261,15 +261,15 @@ updateClock();
 setInterval(updateClock, 1000);
 updateResponses();
 
-function startPreloader(animate) {
+function startPreloader() {
   const preloader = document.querySelector('#preloader');
   const percent = document.querySelector('#loading-percent');
   const artwork = ['fortress', 'karuak', 'osiris', 'governor'];
   const started = performance.now();
-  const fillDuration = 1450;
+  const fillDuration = 420;
   let completed = 0;
   let lastPercent = 0;
-  preloader.hidden = false;
+  const showOverlay = setTimeout(() => { preloader.hidden = false; }, 180);
 
   const images = artwork.map(name => new Promise(resolve => {
     const image = new Image();
@@ -299,13 +299,10 @@ function startPreloader(animate) {
   progressFrame = requestAnimationFrame(animateProgress);
 
   const delay = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
-  Promise.race([Promise.all([Promise.all(images), delay(1650)]), delay(2400)]).then(() => {
+  Promise.race([Promise.all(images), delay(850)]).then(() => {
+    clearTimeout(showOverlay);
     cancelAnimationFrame(progressFrame);
     showProgress(performance.now());
-    if (!animate) {
-      preloader.hidden = true;
-      return;
-    }
     preloader.classList.add('is-done');
     document.documentElement.classList.add('intro-ready');
     setTimeout(() => { preloader.hidden = true; }, 420);
@@ -314,9 +311,9 @@ function startPreloader(animate) {
 
 const animateMotion = motionPreview || !motion.matches;
 if (motionPreview) document.documentElement.classList.add('motion-opt-in');
-startPreloader(animateMotion);
+if (animateMotion) startPreloader();
 
-if ('IntersectionObserver' in window) {
+if (animateMotion && 'IntersectionObserver' in window) {
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;

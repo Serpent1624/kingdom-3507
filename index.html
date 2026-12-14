@@ -16,7 +16,7 @@
   <script defer src="kvk.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#events">Skip to events</a>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="preloader" id="preloader" aria-hidden="true" hidden>
     <div class="loader-emblem"><span class="crest crest-large"><b>3507</b></span></div>
     <p class="loader-title">Kingdom of Seris</p>
@@ -40,15 +40,15 @@
       <div class="header-clock" aria-label="Current UTC time"><span class="clock-icon" aria-hidden="true"></span><time id="utc-clock">--:--</time> UTC</div>
     </div>
   </header>
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-art" aria-hidden="true"></div>
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="frame hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow hero-kicker">Kingdom 3507 · Event Council</p>
-          <h1 id="hero-title">Ready to <em>rally?</em></h1>
-          <p class="hero-description">Plan your next battle and see how the Kingdom of Seris performed in KvK.</p>
+          <p class="eyebrow hero-kicker">Rise of Kingdoms · 3507</p>
+          <h1 id="hero-title">Kingdom of <em>Seris</em></h1>
+          <p class="hero-description">Sign up for kingdom events, check your KvK stats, and see how you ranked.</p>
           <div class="hero-actions">
             <a class="button button-gold" href="#events">View events</a>
             <a class="button button-outline" href="#kvk-stats">Explore KvK stats</a>
@@ -73,7 +73,7 @@
               <input id="brief-id" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter your governor ID" aria-describedby="brief-feedback">
               <button class="button button-gold" type="submit">Find stats</button>
             </div>
-            <p id="brief-feedback" role="status" hidden></p>
+            <p id="brief-feedback" role="status"></p>
           </form>
         </div>
         <div class="brief-body">
@@ -116,20 +116,20 @@
       <dl class="kvk-metrics reveal" aria-label="Kingdom 3507 totals"></dl>
       <div class="kvk-charts reveal" id="kvk-charts" hidden>
         <section class="kvk-chart" aria-labelledby="kvk-kills-title">
-          <h3 id="kvk-kills-title"><span class="kvk-icon" aria-hidden="true">⚔️</span> Kills by tier</h3>
+          <h3 id="kvk-kills-title">Kills by tier</h3>
           <p class="kvk-chart-note">Share of Kingdom 3507’s T4 and T5 kills</p>
           <div class="kvk-tier-bar" aria-hidden="true"><span></span><span></span></div>
           <dl id="kvk-tier-totals" class="kvk-tier-totals"></dl>
         </section>
         <section class="kvk-chart" aria-labelledby="kvk-dkp-title">
-          <h3 id="kvk-dkp-title"><span class="kvk-icon" aria-hidden="true">🏆</span> Top 5 by DKP</h3>
+          <h3 id="kvk-dkp-title">Top 5 by DKP</h3>
           <ol class="kvk-top-list" id="kvk-top-list"></ol>
         </section>
       </div>
       <div class="kvk-leaderboard">
         <div class="kvk-toolbar">
           <div>
-            <h3 id="kvk-leaderboard-title"><span class="kvk-icon" aria-hidden="true">📜</span> Governor rankings</h3>
+            <h3 id="kvk-leaderboard-title">Governor rankings</h3>
             <p>Ranks shown are across KvK. Scroll the table for more stats.</p>
           </div>
           <div class="kvk-controls">
@@ -160,7 +160,7 @@
       <noscript><p>Turn on JavaScript to view kingdom totals and rankings.</p></noscript>
     </section>
   </main>
-  <footer class="site-footer"><div class="frame footer-inner"><span>Kingdom 3507</span><a href="admin.html">Admin panel</a><a href="#top">Back to top ↑</a></div></footer>
+  <footer class="site-footer"><div class="frame footer-inner"><span class="footer-brand"><img src="assets/kingdom-3507.png" width="32" height="32" alt="">Kingdom 3507</span><a href="admin.html">Admin panel</a><a href="#top">Back to top ↑</a></div></footer>
 
   <dialog id="event-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
     <form id="event-form">
